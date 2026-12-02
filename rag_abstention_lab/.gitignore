@@ -1,0 +1,12 @@
+# Sanal ortam ve önbellekler depoya girmez
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+
+# Vektör veritabanı ilk çalıştırmada yeniden oluşur
+storage/chroma/
+
+# Geçici dosyalar
+*.tmp
