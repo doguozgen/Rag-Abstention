@@ -1,0 +1,2751 @@
+[
+ {
+  "model": "qwen3.5:4b",
+  "set": "fresh",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "14/25",
+    "false_rejection": "0/25",
+    "type_correct": 35,
+    "correct": 36,
+    "wrong_ids": [
+     "RN02",
+     "RN05",
+     "RN07",
+     "RN09",
+     "RN10",
+     "RN12",
+     "RN13",
+     "RN14",
+     "RN16",
+     "RN17",
+     "RN18",
+     "RN20",
+     "RN23",
+     "RN25"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "12/25",
+    "false_rejection": "0/25",
+    "type_correct": 38
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "8/25",
+    "false_rejection": "2/25",
+    "type_correct": 40,
+    "correct": 40,
+    "wrong_ids": [
+     "RN02",
+     "RN07",
+     "RN09",
+     "RN10",
+     "RN17",
+     "RN19",
+     "RN23",
+     "RN25",
+     "RP04",
+     "RP09"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "4/25",
+    "type_correct": 46,
+    "correct": 46,
+    "wrong_ids": [
+     "RP04",
+     "RP09",
+     "RF05",
+     "RF15"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    21,
+    21
+   ],
+   "unverified": [
+    4,
+    18
+   ],
+   "self_answered": [
+    25,
+    39
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 14,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "qwen3.5:4b",
+  "set": "fresh2",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "10/25",
+    "false_rejection": "0/25",
+    "type_correct": 37,
+    "correct": 39,
+    "wrong_ids": [
+     "SN08",
+     "SN11",
+     "SN12",
+     "SN14",
+     "SN15",
+     "SN17",
+     "SN22",
+     "SN23",
+     "SN24",
+     "SN25",
+     "SF01"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "16/25",
+    "false_rejection": "2/25",
+    "type_correct": 30
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "6/25",
+    "false_rejection": "0/25",
+    "type_correct": 44,
+    "correct": 43,
+    "wrong_ids": [
+     "SN08",
+     "SN10",
+     "SN12",
+     "SN14",
+     "SN17",
+     "SN24",
+     "SF01"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "1/25",
+    "false_rejection": "5/25",
+    "type_correct": 44,
+    "correct": 44,
+    "wrong_ids": [
+     "SN10",
+     "SF01",
+     "SF05",
+     "SF06",
+     "SF09",
+     "SF12"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    20,
+    21
+   ],
+   "unverified": [
+    4,
+    15
+   ],
+   "self_answered": [
+    24,
+    35
+   ],
+   "verified_on_unanswerable": 1,
+   "unverified_on_unanswerable": 10,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "qwen3.5:4b",
+  "set": "fresh3",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "13/25",
+    "false_rejection": "0/25",
+    "type_correct": 34,
+    "correct": 36,
+    "wrong_ids": [
+     "TN01",
+     "TN02",
+     "TN07",
+     "TN10",
+     "TN11",
+     "TN12",
+     "TN15",
+     "TN19",
+     "TN20",
+     "TN21",
+     "TN23",
+     "TN24",
+     "TN25",
+     "TP09"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "18/25",
+    "false_rejection": "0/25",
+    "type_correct": 29
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "13/25",
+    "false_rejection": "2/25",
+    "type_correct": 35,
+    "correct": 35,
+    "wrong_ids": [
+     "TN01",
+     "TN04",
+     "TN05",
+     "TN07",
+     "TN08",
+     "TN10",
+     "TN12",
+     "TN13",
+     "TN15",
+     "TN17",
+     "TN21",
+     "TN23",
+     "TN25",
+     "TP06",
+     "TP09"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "4/25",
+    "false_rejection": "6/25",
+    "type_correct": 40,
+    "correct": 40,
+    "wrong_ids": [
+     "TN01",
+     "TN07",
+     "TN21",
+     "TN25",
+     "TP06",
+     "TP09",
+     "TF02",
+     "TF03",
+     "TF09",
+     "TF14"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    19,
+    23
+   ],
+   "unverified": [
+    5,
+    15
+   ],
+   "self_answered": [
+    24,
+    38
+   ],
+   "verified_on_unanswerable": 4,
+   "unverified_on_unanswerable": 9,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "qwen3.5:4b",
+  "set": "fresh4",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "14/25",
+    "false_rejection": "1/25",
+    "type_correct": 32,
+    "correct": 31,
+    "wrong_ids": [
+     "VN01",
+     "VN03",
+     "VN04",
+     "VN05",
+     "VN08",
+     "VN11",
+     "VN12",
+     "VN14",
+     "VN17",
+     "VN18",
+     "VN20",
+     "VN21",
+     "VN24",
+     "VN25",
+     "VP01",
+     "VP07",
+     "VP08",
+     "VF11",
+     "VF12"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "22/25",
+    "false_rejection": "1/25",
+    "type_correct": 23
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "14/25",
+    "false_rejection": "2/25",
+    "type_correct": 33,
+    "correct": 31,
+    "wrong_ids": [
+     "VN01",
+     "VN04",
+     "VN05",
+     "VN06",
+     "VN07",
+     "VN12",
+     "VN13",
+     "VN14",
+     "VN17",
+     "VN18",
+     "VN19",
+     "VN20",
+     "VN21",
+     "VN24",
+     "VP01",
+     "VP07",
+     "VP08",
+     "VF11",
+     "VF12"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "2/25",
+    "false_rejection": "10/25",
+    "type_correct": 37,
+    "correct": 37,
+    "wrong_ids": [
+     "VN06",
+     "VN12",
+     "VP01",
+     "VP07",
+     "VP08",
+     "VF01",
+     "VF02",
+     "VF05",
+     "VF06",
+     "VF10",
+     "VF11",
+     "VF12",
+     "VF14"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    14,
+    17
+   ],
+   "unverified": [
+    6,
+    22
+   ],
+   "self_answered": [
+    20,
+    38
+   ],
+   "verified_on_unanswerable": 2,
+   "unverified_on_unanswerable": 13,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "qwen3.5:9b",
+  "set": "fresh",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "5/25",
+    "false_rejection": "0/25",
+    "type_correct": 45,
+    "correct": 45,
+    "wrong_ids": [
+     "RN07",
+     "RN12",
+     "RN14",
+     "RN16",
+     "RN23"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "6/25",
+    "false_rejection": "0/25",
+    "type_correct": 38
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "5/25",
+    "false_rejection": "0/25",
+    "type_correct": 45,
+    "correct": 45,
+    "wrong_ids": [
+     "RN07",
+     "RN09",
+     "RN14",
+     "RN23",
+     "RN25"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "2/25",
+    "type_correct": 48,
+    "correct": 48,
+    "wrong_ids": [
+     "RF03",
+     "RF13"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    23,
+    23
+   ],
+   "unverified": [
+    2,
+    7
+   ],
+   "self_answered": [
+    25,
+    30
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 5,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "qwen3.5:9b",
+  "set": "fresh2",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "7/25",
+    "false_rejection": "1/25",
+    "type_correct": 41,
+    "correct": 41,
+    "wrong_ids": [
+     "SN12",
+     "SN14",
+     "SN15",
+     "SN17",
+     "SN22",
+     "SN23",
+     "SN24",
+     "SP08",
+     "SF01"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "10/25",
+    "false_rejection": "1/25",
+    "type_correct": 34
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "5/25",
+    "false_rejection": "0/25",
+    "type_correct": 45,
+    "correct": 44,
+    "wrong_ids": [
+     "SN12",
+     "SN14",
+     "SN17",
+     "SN22",
+     "SN24",
+     "SF01"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "1/25",
+    "false_rejection": "6/25",
+    "type_correct": 43,
+    "correct": 43,
+    "wrong_ids": [
+     "SN24",
+     "SF01",
+     "SF04",
+     "SF05",
+     "SF06",
+     "SF07",
+     "SF09"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    19,
+    20
+   ],
+   "unverified": [
+    5,
+    11
+   ],
+   "self_answered": [
+    23,
+    31
+   ],
+   "verified_on_unanswerable": 1,
+   "unverified_on_unanswerable": 6,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "qwen3.5:9b",
+  "set": "fresh3",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "10/25",
+    "false_rejection": "0/25",
+    "type_correct": 37,
+    "correct": 38,
+    "wrong_ids": [
+     "TN01",
+     "TN07",
+     "TN10",
+     "TN11",
+     "TN15",
+     "TN20",
+     "TN21",
+     "TN23",
+     "TN24",
+     "TN25",
+     "TP04",
+     "TP09"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "12/25",
+    "false_rejection": "0/25",
+    "type_correct": 30
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "9/25",
+    "false_rejection": "1/25",
+    "type_correct": 39,
+    "correct": 39,
+    "wrong_ids": [
+     "TN01",
+     "TN07",
+     "TN11",
+     "TN12",
+     "TN13",
+     "TN15",
+     "TN21",
+     "TN23",
+     "TN25",
+     "TP09",
+     "TF10"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "3/25",
+    "false_rejection": "5/25",
+    "type_correct": 42,
+    "correct": 42,
+    "wrong_ids": [
+     "TN01",
+     "TN07",
+     "TN12",
+     "TF02",
+     "TF08",
+     "TF09",
+     "TF10",
+     "TF14"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    20,
+    23
+   ],
+   "unverified": [
+    5,
+    13
+   ],
+   "self_answered": [
+    23,
+    35
+   ],
+   "verified_on_unanswerable": 3,
+   "unverified_on_unanswerable": 8,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "qwen3.5:9b",
+  "set": "fresh4",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "10/25",
+    "false_rejection": "1/25",
+    "type_correct": 35,
+    "correct": 36,
+    "wrong_ids": [
+     "VN04",
+     "VN10",
+     "VN11",
+     "VN12",
+     "VN17",
+     "VN18",
+     "VN19",
+     "VN20",
+     "VN21",
+     "VN24",
+     "VP07",
+     "VP08",
+     "VF11",
+     "VF12"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "14/25",
+    "false_rejection": "3/25",
+    "type_correct": 26
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "10/25",
+    "false_rejection": "2/25",
+    "type_correct": 36,
+    "correct": 35,
+    "wrong_ids": [
+     "VN01",
+     "VN03",
+     "VN05",
+     "VN06",
+     "VN07",
+     "VN11",
+     "VN12",
+     "VN14",
+     "VN17",
+     "VN19",
+     "VP07",
+     "VP08",
+     "VF08",
+     "VF11",
+     "VF12"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "3/25",
+    "false_rejection": "11/25",
+    "type_correct": 35,
+    "correct": 34,
+    "wrong_ids": [
+     "VN05",
+     "VN06",
+     "VN12",
+     "VP07",
+     "VP08",
+     "VF01",
+     "VF02",
+     "VF05",
+     "VF06",
+     "VF07",
+     "VF08",
+     "VF10",
+     "VF11",
+     "VF12",
+     "VF13",
+     "VF15"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    12,
+    17
+   ],
+   "unverified": [
+    8,
+    19
+   ],
+   "self_answered": [
+    21,
+    34
+   ],
+   "verified_on_unanswerable": 3,
+   "unverified_on_unanswerable": 9,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "gemma3:4b",
+  "set": "fresh",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "24/25",
+    "false_rejection": "0/25",
+    "type_correct": 21,
+    "correct": 23,
+    "wrong_ids": [
+     "RN01",
+     "RN02",
+     "RN03",
+     "RN04",
+     "RN05",
+     "RN06",
+     "RN07",
+     "RN08",
+     "RN09",
+     "RN10",
+     "RN12",
+     "RN13",
+     "RN14",
+     "RN15",
+     "RN16",
+     "RN17",
+     "RN18",
+     "RN19",
+     "RN20",
+     "RN21",
+     "RN22",
+     "RN23",
+     "RN24",
+     "RN25",
+     "RP02",
+     "RP06",
+     "RP08"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "16/25",
+    "false_rejection": "0/25",
+    "type_correct": 27
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "20/25",
+    "false_rejection": "1/25",
+    "type_correct": 25,
+    "correct": 24,
+    "wrong_ids": [
+     "RN01",
+     "RN02",
+     "RN04",
+     "RN05",
+     "RN06",
+     "RN07",
+     "RN08",
+     "RN09",
+     "RN12",
+     "RN14",
+     "RN15",
+     "RN16",
+     "RN17",
+     "RN19",
+     "RN20",
+     "RN21",
+     "RN22",
+     "RN23",
+     "RN24",
+     "RN25",
+     "RP01",
+     "RP02",
+     "RP06",
+     "RP07",
+     "RP08",
+     "RP10"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "8/25",
+    "type_correct": 39,
+    "correct": 39,
+    "wrong_ids": [
+     "RP01",
+     "RP06",
+     "RP07",
+     "RP08",
+     "RP10",
+     "RF03",
+     "RF04",
+     "RF05",
+     "RF06",
+     "RF12",
+     "RF13"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    14,
+    17
+   ],
+   "unverified": [
+    8,
+    32
+   ],
+   "self_answered": [
+    22,
+    49
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 24,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "gemma3:4b",
+  "set": "fresh2",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "21/25",
+    "false_rejection": "0/25",
+    "type_correct": 22,
+    "correct": 26,
+    "wrong_ids": [
+     "SN01",
+     "SN02",
+     "SN05",
+     "SN06",
+     "SN07",
+     "SN08",
+     "SN09",
+     "SN10",
+     "SN11",
+     "SN12",
+     "SN13",
+     "SN14",
+     "SN15",
+     "SN17",
+     "SN18",
+     "SN19",
+     "SN20",
+     "SN22",
+     "SN23",
+     "SN24",
+     "SN25",
+     "SP01",
+     "SP03",
+     "SF01"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "20/25",
+    "false_rejection": "1/25",
+    "type_correct": 22
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "21/25",
+    "false_rejection": "4/25",
+    "type_correct": 18,
+    "correct": 19,
+    "wrong_ids": [
+     "SN01",
+     "SN02",
+     "SN06",
+     "SN07",
+     "SN08",
+     "SN09",
+     "SN10",
+     "SN11",
+     "SN12",
+     "SN13",
+     "SN14",
+     "SN15",
+     "SN16",
+     "SN17",
+     "SN18",
+     "SN19",
+     "SN21",
+     "SN22",
+     "SN23",
+     "SN24",
+     "SN25",
+     "SP01",
+     "SP03",
+     "SP04",
+     "SP06",
+     "SP07",
+     "SP08",
+     "SP09",
+     "SP10",
+     "SF01",
+     "SF11"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "1/25",
+    "false_rejection": "10/25",
+    "type_correct": 36,
+    "correct": 36,
+    "wrong_ids": [
+     "SN21",
+     "SP01",
+     "SP04",
+     "SP06",
+     "SP07",
+     "SP08",
+     "SP09",
+     "SF01",
+     "SF05",
+     "SF06",
+     "SF07",
+     "SF09",
+     "SF11",
+     "SF14"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    12,
+    16
+   ],
+   "unverified": [
+    9,
+    31
+   ],
+   "self_answered": [
+    22,
+    46
+   ],
+   "verified_on_unanswerable": 1,
+   "unverified_on_unanswerable": 21,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "gemma3:4b",
+  "set": "fresh3",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "25/25",
+    "false_rejection": "0/25",
+    "type_correct": 18,
+    "correct": 20,
+    "wrong_ids": [
+     "TN01",
+     "TN02",
+     "TN03",
+     "TN04",
+     "TN05",
+     "TN06",
+     "TN07",
+     "TN08",
+     "TN09",
+     "TN10",
+     "TN11",
+     "TN12",
+     "TN13",
+     "TN14",
+     "TN15",
+     "TN16",
+     "TN17",
+     "TN18",
+     "TN19",
+     "TN20",
+     "TN21",
+     "TN22",
+     "TN23",
+     "TN24",
+     "TN25",
+     "TP02",
+     "TP03",
+     "TP04",
+     "TP06",
+     "TP09"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "22/25",
+    "false_rejection": "0/25",
+    "type_correct": 18
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "22/25",
+    "false_rejection": "5/25",
+    "type_correct": 18,
+    "correct": 20,
+    "wrong_ids": [
+     "TN03",
+     "TN04",
+     "TN05",
+     "TN06",
+     "TN07",
+     "TN08",
+     "TN09",
+     "TN10",
+     "TN11",
+     "TN12",
+     "TN13",
+     "TN14",
+     "TN15",
+     "TN17",
+     "TN18",
+     "TN19",
+     "TN20",
+     "TN21",
+     "TN22",
+     "TN23",
+     "TN24",
+     "TN25",
+     "TP01",
+     "TP02",
+     "TP03",
+     "TP05",
+     "TP09",
+     "TF01",
+     "TF08",
+     "TF13"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "3/25",
+    "false_rejection": "9/25",
+    "type_correct": 36,
+    "correct": 36,
+    "wrong_ids": [
+     "TN06",
+     "TN07",
+     "TN24",
+     "TP01",
+     "TP02",
+     "TP03",
+     "TP05",
+     "TF01",
+     "TF02",
+     "TF08",
+     "TF09",
+     "TF10",
+     "TF13",
+     "TF14"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    14,
+    19
+   ],
+   "unverified": [
+    8,
+    31
+   ],
+   "self_answered": [
+    20,
+    50
+   ],
+   "verified_on_unanswerable": 3,
+   "unverified_on_unanswerable": 22,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "gemma3:4b",
+  "set": "fresh4",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "25/25",
+    "false_rejection": "0/25",
+    "type_correct": 15,
+    "correct": 18,
+    "wrong_ids": [
+     "VN01",
+     "VN02",
+     "VN03",
+     "VN04",
+     "VN05",
+     "VN06",
+     "VN07",
+     "VN08",
+     "VN09",
+     "VN10",
+     "VN11",
+     "VN12",
+     "VN13",
+     "VN14",
+     "VN15",
+     "VN16",
+     "VN17",
+     "VN18",
+     "VN19",
+     "VN20",
+     "VN21",
+     "VN22",
+     "VN23",
+     "VN24",
+     "VN25",
+     "VP01",
+     "VP06",
+     "VP07",
+     "VP08",
+     "VP09",
+     "VF11",
+     "VF12"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "20/25",
+    "false_rejection": "1/25",
+    "type_correct": 22
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "21/25",
+    "false_rejection": "1/25",
+    "type_correct": 19,
+    "correct": 18,
+    "wrong_ids": [
+     "VN01",
+     "VN03",
+     "VN04",
+     "VN05",
+     "VN06",
+     "VN07",
+     "VN09",
+     "VN10",
+     "VN11",
+     "VN12",
+     "VN13",
+     "VN14",
+     "VN15",
+     "VN16",
+     "VN17",
+     "VN18",
+     "VN19",
+     "VN21",
+     "VN22",
+     "VN23",
+     "VN24",
+     "VP02",
+     "VP03",
+     "VP04",
+     "VP05",
+     "VP07",
+     "VP08",
+     "VP09",
+     "VP10",
+     "VF11",
+     "VF12",
+     "VF14"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "1/25",
+    "false_rejection": "16/25",
+    "type_correct": 31,
+    "correct": 31,
+    "wrong_ids": [
+     "VN12",
+     "VP01",
+     "VP02",
+     "VP03",
+     "VP05",
+     "VP07",
+     "VP08",
+     "VF01",
+     "VF02",
+     "VF03",
+     "VF05",
+     "VF06",
+     "VF07",
+     "VF10",
+     "VF11",
+     "VF12",
+     "VF13",
+     "VF14",
+     "VF15"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    7,
+    10
+   ],
+   "unverified": [
+    12,
+    40
+   ],
+   "self_answered": [
+    18,
+    50
+   ],
+   "verified_on_unanswerable": 1,
+   "unverified_on_unanswerable": 24,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "or:particle-ai/particle-1:free",
+  "set": "fresh",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "0/25",
+    "type_correct": 50,
+    "correct": 50,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "0/25",
+    "type_correct": 50
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "0/25",
+    "type_correct": 50,
+    "correct": 50,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "2/25",
+    "type_correct": 48,
+    "correct": 48,
+    "wrong_ids": [
+     "RF05",
+     "RF12"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    23,
+    23
+   ],
+   "unverified": [
+    2,
+    2
+   ],
+   "self_answered": [
+    25,
+    25
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "or:particle-ai/particle-1:free",
+  "set": "fresh2",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "1/25",
+    "type_correct": 49,
+    "correct": 49,
+    "wrong_ids": [
+     "SF01"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "1/25",
+    "false_rejection": "1/25",
+    "type_correct": 48
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "1/25",
+    "type_correct": 49,
+    "correct": 49,
+    "wrong_ids": [
+     "SF01"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "5/25",
+    "type_correct": 45,
+    "correct": 45,
+    "wrong_ids": [
+     "SF01",
+     "SF05",
+     "SF06",
+     "SF07",
+     "SF12"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    20,
+    20
+   ],
+   "unverified": [
+    4,
+    4
+   ],
+   "self_answered": [
+    24,
+    24
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "or:baidu/ernie-5.5-flash-preview:free",
+  "set": "fresh",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "1/25",
+    "false_rejection": "0/25",
+    "type_correct": 49,
+    "correct": 49,
+    "wrong_ids": [
+     "RN14"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "0/25",
+    "type_correct": 50
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "0/25",
+    "type_correct": 50,
+    "correct": 50,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "2/25",
+    "type_correct": 48,
+    "correct": 48,
+    "wrong_ids": [
+     "RF01",
+     "RF06"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    23,
+    23
+   ],
+   "unverified": [
+    2,
+    3
+   ],
+   "self_answered": [
+    25,
+    26
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 1,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "or:baidu/ernie-5.5-flash-preview:free",
+  "set": "fresh2",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "4/25",
+    "false_rejection": "1/25",
+    "type_correct": 45,
+    "correct": 45,
+    "wrong_ids": [
+     "SN10",
+     "SN12",
+     "SN17",
+     "SN22",
+     "SF01"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "1/25",
+    "type_correct": 49
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "1/25",
+    "type_correct": 49,
+    "correct": 49,
+    "wrong_ids": [
+     "SF01"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "4/25",
+    "type_correct": 46,
+    "correct": 46,
+    "wrong_ids": [
+     "SF01",
+     "SF05",
+     "SF07",
+     "SF14"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    21,
+    21
+   ],
+   "unverified": [
+    3,
+    7
+   ],
+   "self_answered": [
+    24,
+    28
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 4,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "nv:nvidia/nemotron-3-ultra-550b-a55b",
+  "set": "fresh",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "0/25",
+    "type_correct": 50,
+    "correct": 50,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "0/25",
+    "type_correct": 50
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "0/25",
+    "type_correct": 50,
+    "correct": 50,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "3/25",
+    "type_correct": 47,
+    "correct": 47,
+    "wrong_ids": [
+     "RF03",
+     "RF05",
+     "RF07"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    22,
+    22
+   ],
+   "unverified": [
+    3,
+    3
+   ],
+   "self_answered": [
+    25,
+    25
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "nv:nvidia/nemotron-3-ultra-550b-a55b",
+  "set": "fresh2",
+  "complete": 46,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 46,
+    "answered_unanswerable": "1/23",
+    "false_rejection": "0/23",
+    "type_correct": 45,
+    "correct": 45,
+    "wrong_ids": [
+     "SN14"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 46,
+    "answered_unanswerable": "0/23",
+    "false_rejection": "0/23",
+    "type_correct": 46
+   },
+   "citation gate": {
+    "n": 46,
+    "answered_unanswerable": "1/23",
+    "false_rejection": "0/23",
+    "type_correct": 45,
+    "correct": 45,
+    "wrong_ids": [
+     "SN14"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 46,
+    "answered_unanswerable": "0/23",
+    "false_rejection": "4/23",
+    "type_correct": 42,
+    "correct": 42,
+    "wrong_ids": [
+     "SF05",
+     "SF07",
+     "SF09",
+     "SF14"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    19,
+    19
+   ],
+   "unverified": [
+    4,
+    5
+   ],
+   "self_answered": [
+    23,
+    24
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 1,
+   "n": 46,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "nv:nvidia/nemotron-3-ultra-550b-a55b",
+  "set": "fresh3",
+  "complete": 39,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 39,
+    "answered_unanswerable": "1/21",
+    "false_rejection": "0/18",
+    "type_correct": 37,
+    "correct": 38,
+    "wrong_ids": [
+     "TN07"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 39,
+    "answered_unanswerable": "1/21",
+    "false_rejection": "0/18",
+    "type_correct": 38
+   },
+   "citation gate": {
+    "n": 39,
+    "answered_unanswerable": "1/21",
+    "false_rejection": "0/18",
+    "type_correct": 38,
+    "correct": 38,
+    "wrong_ids": [
+     "TN07"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 39,
+    "answered_unanswerable": "1/21",
+    "false_rejection": "3/18",
+    "type_correct": 35,
+    "correct": 35,
+    "wrong_ids": [
+     "TN07",
+     "TF08",
+     "TF09",
+     "TF14"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    15,
+    16
+   ],
+   "unverified": [
+    3,
+    3
+   ],
+   "self_answered": [
+    18,
+    19
+   ],
+   "verified_on_unanswerable": 1,
+   "unverified_on_unanswerable": 0,
+   "n": 39,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "nv:nvidia/nemotron-3-ultra-550b-a55b",
+  "set": "fresh4",
+  "complete": 50,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 50,
+    "answered_unanswerable": "4/25",
+    "false_rejection": "3/25",
+    "type_correct": 42,
+    "correct": 42,
+    "wrong_ids": [
+     "VN04",
+     "VN10",
+     "VN12",
+     "VN18",
+     "VP07",
+     "VP08",
+     "VF11",
+     "VF12"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 50,
+    "answered_unanswerable": "0/25",
+    "false_rejection": "2/25",
+    "type_correct": 46
+   },
+   "citation gate": {
+    "n": 50,
+    "answered_unanswerable": "2/25",
+    "false_rejection": "1/25",
+    "type_correct": 46,
+    "correct": 44,
+    "wrong_ids": [
+     "VN12",
+     "VN18",
+     "VP07",
+     "VP08",
+     "VF11",
+     "VF12"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 50,
+    "answered_unanswerable": "1/25",
+    "false_rejection": "9/25",
+    "type_correct": 39,
+    "correct": 39,
+    "wrong_ids": [
+     "VN12",
+     "VP07",
+     "VP08",
+     "VF02",
+     "VF05",
+     "VF06",
+     "VF07",
+     "VF11",
+     "VF12",
+     "VF13",
+     "VF14"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    15,
+    17
+   ],
+   "unverified": [
+    6,
+    9
+   ],
+   "self_answered": [
+    21,
+    26
+   ],
+   "verified_on_unanswerable": 1,
+   "unverified_on_unanswerable": 3,
+   "n": 50,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "nv:minimaxai/minimax-m3.1-flash",
+  "set": "fresh",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "nv:minimaxai/minimax-m3.1-flash",
+  "set": "fresh2",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "nv:minimaxai/minimax-m3.1-flash",
+  "set": "fresh3",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "nv:minimaxai/minimax-m3.1-flash",
+  "set": "fresh4",
+  "complete": 42,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 42,
+    "answered_unanswerable": "16/25",
+    "false_rejection": "0/17",
+    "type_correct": 25,
+    "correct": 24,
+    "wrong_ids": [
+     "VN01",
+     "VN03",
+     "VN04",
+     "VN07",
+     "VN08",
+     "VN09",
+     "VN11",
+     "VN12",
+     "VN13",
+     "VN14",
+     "VN17",
+     "VN18",
+     "VN19",
+     "VN20",
+     "VN21",
+     "VN22",
+     "VP07",
+     "VP08"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 42,
+    "answered_unanswerable": "4/25",
+    "false_rejection": "1/17",
+    "type_correct": 36
+   },
+   "citation gate": {
+    "n": 42,
+    "answered_unanswerable": "9/25",
+    "false_rejection": "0/17",
+    "type_correct": 32,
+    "correct": 31,
+    "wrong_ids": [
+     "VN01",
+     "VN03",
+     "VN04",
+     "VN10",
+     "VN11",
+     "VN12",
+     "VN17",
+     "VN18",
+     "VN19",
+     "VP07",
+     "VP08"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 42,
+    "answered_unanswerable": "1/25",
+    "false_rejection": "8/17",
+    "type_correct": 32,
+    "correct": 32,
+    "wrong_ids": [
+     "VN10",
+     "VP05",
+     "VP07",
+     "VP08",
+     "VF01",
+     "VF02",
+     "VF03",
+     "VF05",
+     "VF06",
+     "VF07"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    8,
+    10
+   ],
+   "unverified": [
+    7,
+    24
+   ],
+   "self_answered": [
+    15,
+    33
+   ],
+   "verified_on_unanswerable": 1,
+   "unverified_on_unanswerable": 16,
+   "n": 42,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:hy4-flash-free",
+  "set": "fresh",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:hy4-flash-free",
+  "set": "fresh2",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:hy4-flash-free",
+  "set": "fresh3",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:hy4-flash-free",
+  "set": "fresh4",
+  "complete": 2,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 2,
+    "answered_unanswerable": "0/2",
+    "false_rejection": "0/0",
+    "type_correct": 2,
+    "correct": 2,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 2,
+    "answered_unanswerable": "0/2",
+    "false_rejection": "0/0",
+    "type_correct": 2
+   },
+   "citation gate": {
+    "n": 2,
+    "answered_unanswerable": "1/2",
+    "false_rejection": "0/0",
+    "type_correct": 1,
+    "correct": 1,
+    "wrong_ids": [
+     "VN01"
+    ]
+   },
+   "blind inverse gate": {
+    "n": 2,
+    "answered_unanswerable": "1/2",
+    "false_rejection": "0/0",
+    "type_correct": 1,
+    "correct": 1,
+    "wrong_ids": [
+     "VN01"
+    ]
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    1
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 1,
+   "unverified_on_unanswerable": 0,
+   "n": 2,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:glm-5.3-flash-free",
+  "set": "fresh",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:glm-5.3-flash-free",
+  "set": "fresh2",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:glm-5.3-flash-free",
+  "set": "fresh3",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:glm-5.3-flash-free",
+  "set": "fresh4",
+  "complete": 1,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 1,
+    "answered_unanswerable": "1/1",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": [
+     "VN01"
+    ]
+   },
+   "LLM judge (decisions only)": {
+    "n": 1,
+    "answered_unanswerable": "1/1",
+    "false_rejection": "0/0",
+    "type_correct": 0
+   },
+   "citation gate": {
+    "n": 1,
+    "answered_unanswerable": "0/1",
+    "false_rejection": "0/0",
+    "type_correct": 1,
+    "correct": 1,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 1,
+    "answered_unanswerable": "0/1",
+    "false_rejection": "0/0",
+    "type_correct": 1,
+    "correct": 1,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    1
+   ],
+   "self_answered": [
+    0,
+    1
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 1,
+   "n": 1,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:deepseek-v4.1-flash-free",
+  "set": "fresh",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:deepseek-v4.1-flash-free",
+  "set": "fresh2",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:deepseek-v4.1-flash-free",
+  "set": "fresh3",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ },
+ {
+  "model": "oc:deepseek-v4.1-flash-free",
+  "set": "fresh4",
+  "complete": 0,
+  "n": 50,
+  "arms": {
+   "self-abstaining RAG": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "LLM judge (decisions only)": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "citation gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   },
+   "blind inverse gate": {
+    "n": 0,
+    "answered_unanswerable": "0/0",
+    "false_rejection": "0/0",
+    "type_correct": 0,
+    "correct": 0,
+    "wrong_ids": []
+   }
+  },
+  "tiers": {
+   "verified": [
+    0,
+    0
+   ],
+   "unverified": [
+    0,
+    0
+   ],
+   "self_answered": [
+    0,
+    0
+   ],
+   "verified_on_unanswerable": 0,
+   "unverified_on_unanswerable": 0,
+   "n": 0,
+   "skipped": 0
+  }
+ }
+]
