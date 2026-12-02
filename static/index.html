@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yanıt Vermekten Kaçınma Laboratuvarı</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root{
+      --bg:#f4f6f8; --card:#ffffff; --ink:#1d2733; --soft:#55626f; --faint:#86929e; --line:#e1e6eb; --line2:#eef1f4;
+      --accent:#0f766e; --accent-soft:#e6f4f2;
+      --c-standard:#7d8996; --c-similarity:#2f6fd6; --c-judge:#0f8f84; --c-citation:#b7700a; --c-blind:#6b3fc4; --blind-soft:#f1ecfb;
+      --yes:#1f7a4d; --yes-bg:#e3f3ea; --part:#8a5a00; --part-bg:#fcf0d6; --no:#b4233c; --no-bg:#fbe6e9;
+      --radius:12px; --shadow:0 1px 2px rgba(20,30,40,.06),0 2px 8px rgba(20,30,40,.04);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+    button,input,select{font:inherit;color:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    .page{max-width:1320px;margin:0 auto;padding:28px 28px 40px}
+    b,strong{font-weight:650}
+
+    .top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:8px}
+    .top h1{font-size:25px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+    .top p{margin:0;color:var(--soft);max-width:820px;font-size:15px}
+    .status{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--soft)}
+    .dot{width:9px;height:9px;border-radius:50%;background:#c98a5a}
+    .dot.ok{background:var(--yes)}
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+    .section{margin-top:30px}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 2px 12px;flex-wrap:wrap}
+    .section-head h2{font-size:18px;margin:0}
+    .section-head .hint{color:var(--faint);font-size:13px}
+    .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;margin-right:9px;vertical-align:1px}
+    .lead{color:var(--soft);margin:-4px 2px 14px;max-width:960px}
+    .note{font-size:12.5px;color:var(--faint);margin:12px 0 0}
+    .swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:0}
+
+    /* 1. Nasıl çalışır */
+    .pipeline{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+    .pipe{flex:1 1 150px;background:#f8fafb;border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+    .pipe .k{font-size:11.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+    .pipe .t{font-weight:650;margin:2px 0 3px}
+    .pipe .d{font-size:12.5px;color:var(--soft)}
+    .pipe.gate{background:#fff8ec;border-color:#f0d6a8}
+    .arrow{flex:0 0 26px;display:grid;place-items:center;color:var(--faint);font-size:18px}
+    .methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+    .method{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;border-top:4px solid var(--mc);display:flex;flex-direction:column}
+    .method h3{font-size:15px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+    .method .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mc);color:#fff;font-size:12px;font-weight:700}
+    .method p{margin:6px 0 0;font-size:13px;color:var(--soft)}
+    .method .rule{margin-top:10px;padding:8px 10px;border-radius:8px;background:#f6f8fa;font-size:12.5px}
+    .method .weak{margin-top:8px;font-size:12.5px;color:var(--no)}
+    .method .viz{margin-top:10px}
+    .mini{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+    .mini span{border:1px solid var(--line);border-radius:6px;padding:3px 7px;background:#fbfcfd}
+    .mini i{font-style:normal;color:var(--faint)}
+    .mini .hl{border-color:var(--mc);color:var(--mc);font-weight:650;background:#fff}
+    .ours-card{grid-column:1 / -1;border:2px solid var(--c-blind);border-top-width:6px;background:linear-gradient(180deg,var(--blind-soft),#fff 60%)}
+    .ours-card .ribbon{display:inline-block;background:var(--c-blind);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 9px;margin-bottom:8px}
+    .ours-card h3{font-size:17px}
+    .ours-card .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:8px}
+    .why{font-size:13.5px;color:var(--ink)}
+    .why li{margin:4px 0}
+    .story{display:grid;gap:8px}
+    .story .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:start;font-size:13px}
+    .story .who{font-weight:650;color:var(--soft);font-size:12px;padding-top:6px}
+    .story .box{border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 10px}
+    .story .box.blind{border-color:#cdbbf0;background:#fbf9ff}
+    .story .box.no{border-color:#f1b8c2;background:var(--no-bg);color:var(--no);font-weight:650}
+    .story .box.ok{border-color:#b9e0c9;background:var(--yes-bg);color:var(--yes)}
+    .story mark{background:#ffe08a;padding:0 2px;border-radius:3px}
+    .story .strike{text-decoration:line-through;color:var(--faint)}
+    .linkbtn{border:0;background:none;color:var(--c-blind);font-weight:650;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+    /* 2. Ayarlar */
+    .settings-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .segmented{display:inline-flex;background:var(--line2);border-radius:10px;padding:3px}
+    .segmented button{border:0;background:transparent;padding:8px 16px;border-radius:8px;color:var(--soft);font-weight:600}
+    .segmented button.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(20,30,40,.12)}
+    .fields{display:grid;grid-template-columns:1.1fr .8fr 1.5fr 1.5fr;gap:18px 26px;align-items:start}
+    .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+    .field .help{display:block;font-size:12px;color:var(--faint);margin-top:6px}
+    .input,.select{width:100%;height:38px;border:1px solid #cfd7df;border-radius:8px;background:#fff;padding:0 10px}
+    .input:focus,.select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+    .input:disabled,.select:disabled{background:var(--line2);color:var(--faint);cursor:not-allowed}
+    .range-row{display:flex;align-items:center;gap:12px}
+    .range-row input{flex:1;accent-color:var(--accent)}
+    .range-row output{min-width:44px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+    .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}
+    .fields3{grid-template-columns:1.3fr 1fr 1fr}
+    .fixed{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line2);font-size:13px;color:var(--soft)}
+    .loading{opacity:.45;transition:opacity .15s}
+    .notice{margin-top:18px;padding:10px 14px;border-radius:8px;background:var(--accent-soft);color:#24504c;font-size:13px}
+    .notice.demo{background:#fff4e0;color:#6b4a07}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
+    .actions .group{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{border:1px solid #cfd7df;background:#fff;border-radius:8px;padding:9px 16px;font-weight:600}
+    .btn:hover{border-color:#a9b6c3}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:9px 22px}
+    .btn.primary:hover{background:#0c5f59}
+    .btn.small{padding:5px 11px;font-size:13px}
+    .spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:8px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* 3. Sonuçlar */
+    .callout{font-size:15px;line-height:1.6;margin:0 0 16px;padding:12px 16px;border-left:4px solid var(--c-blind);background:var(--blind-soft);border-radius:0 8px 8px 0}
+    table.matrix{width:100%;border-collapse:collapse}
+    .matrix th{font-size:12.5px;font-weight:650;color:var(--soft);text-align:left;padding:0 10px 10px;vertical-align:bottom}
+    .matrix th small{display:block;font-weight:400;color:var(--faint)}
+    .matrix td{padding:12px 10px;border-top:1px solid var(--line2);vertical-align:middle}
+    .matrix td.m{font-weight:650;white-space:nowrap}
+    .matrix tr.ours td{background:#faf7ff}
+    .matrix tr.ours td.m{color:var(--c-blind)}
+    .bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line2);min-width:150px}
+    .bar div{display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;min-width:0}
+    .bar .a{background:#3a9a6a}.bar .p{background:#d39a2b}.bar .r{background:#cf4a60}
+    .bar div.ideal{box-shadow:inset 0 0 0 2px #1d2733}
+    .counts{font-size:12px;color:var(--soft);margin-top:4px;white-space:nowrap}
+    .score{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+    .score small{font-size:12px;color:var(--faint);font-weight:400}
+    .research{border:2px solid #d9ccf5}
+    .rbars{display:grid;grid-template-columns:minmax(180px,330px) minmax(0,1fr) 84px;gap:8px 14px;align-items:center;font-size:13.5px}
+    .rtrack{height:20px;background:var(--line2);border-radius:6px;overflow:hidden}
+    .rtrack div{height:100%;border-radius:6px}
+    .rval{font-variant-numeric:tabular-nums;text-align:right}
+    .legendline{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);margin-top:12px}
+
+    /* 4. Sorular */
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--soft)}
+    .chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+    .table-card{padding:0;overflow:hidden}
+    .table-wrap{overflow-x:auto}
+    table.q{width:100%;border-collapse:collapse;min-width:1080px}
+    table.q th{background:#f8fafb;font-size:12px;font-weight:650;color:var(--soft);text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);line-height:1.3;vertical-align:bottom}
+    table.q th.ours{color:var(--c-blind)}
+    table.q td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:top}
+    table.q td.oc{background:#fbf9ff}
+    table.q tbody tr{cursor:pointer}
+    table.q tbody tr:hover td{background:#f5f9f9}
+    table.q td.id{color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+    table.q td.text{min-width:230px;font-weight:500}
+    .why-s{display:block;font-size:11.5px;color:var(--faint);margin-top:4px;line-height:1.35;max-width:150px}
+    .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--line2);color:var(--soft);white-space:nowrap}
+    .tag.none{background:var(--no-bg);color:var(--no)}.tag.full{background:var(--yes-bg);color:var(--yes)}.tag.partial{background:var(--part-bg);color:var(--part)}
+    .tag.nm{background:var(--blind-soft);color:var(--c-blind);margin-top:4px}
+    .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--line2);color:var(--faint)}
+    .pill.answer{background:var(--yes-bg);color:var(--yes)}
+    .pill.partial{background:var(--part-bg);color:var(--part)}
+    .pill.abstain{background:var(--no-bg);color:var(--no)}
+
+    /* Ayrıntı çekmecesi */
+    .shade{position:fixed;inset:0;background:rgba(20,28,38,.35);z-index:30}
+    .drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,100vw);background:#fff;z-index:31;box-shadow:-10px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
+    .drawer header{padding:16px 22px 14px;border-bottom:1px solid var(--line);background:#fff}
+    .drawer .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--faint);font-size:13px}
+    .drawer h2{font-size:19px;line-height:1.35;margin:8px 0 6px}
+    .drawer .body{overflow-y:auto;padding:6px 22px 40px}
+    .d-sec{margin-top:20px}
+    .d-sec > h3{font-size:12.5px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+    .expect{border-radius:10px;padding:10px 14px;background:#f6f8fa;font-size:13.5px}
+    .ev{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px;background:#fbfcfd;scroll-margin-top:20px}
+    .ev .h{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--soft);margin-bottom:6px}
+    .ev .h b{color:var(--accent)}
+    .ev .txt{font-size:13.5px;line-height:1.75}
+    .sent{border-radius:4px;padding:1px 2px;scroll-margin-top:30px}
+    .sid{display:inline-block;font-size:10.5px;font-weight:700;color:var(--faint);background:var(--line2);border-radius:4px;padding:0 4px;margin-right:3px;vertical-align:1px}
+    .sent.ok{background:var(--yes-bg);box-shadow:inset 0 -2px 0 #3a9a6a}
+    .sent.bad{background:var(--no-bg);box-shadow:inset 0 -2px 0 #cf4a60}
+    .sent.sup{text-decoration:underline dotted #2f6fd6;text-underline-offset:4px}
+    .flash{animation:flash 1.6s ease-out}
+    @keyframes flash{0%,40%{outline:3px solid #ffbf3c;outline-offset:2px}100%{outline:3px solid transparent}}
+    .keys{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-top:6px}
+    .keys span::before{content:"";display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--k)}
+    a.ref{color:var(--accent);font-weight:650;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+    .verdict{border:1px solid var(--line);border-left:5px solid var(--mc);border-radius:10px;padding:12px 14px;margin-top:10px}
+    .verdict.ours{background:#fbf9ff}
+    .verdict .vh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .verdict .vh b{font-size:14.5px}
+    .verdict .because{margin:8px 0 0;font-size:13.5px}
+    .verdict .detail{margin-top:8px;font-size:13px;color:var(--soft)}
+    .verdict ol,.verdict ul{margin:6px 0 0;padding-left:20px}
+    .verdict li{margin:4px 0}
+    .quote{display:block;margin-top:6px;padding:8px 10px;border-radius:8px;background:#f6f8fa;color:var(--ink);font-size:13px;white-space:pre-wrap}
+    .cmp{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+    .ok-t{color:var(--yes);font-weight:650}.no-t{color:var(--no);font-weight:650}
+    .footer{margin-top:28px;text-align:center;font-size:12px;color:var(--faint)}
+
+    .toast{position:fixed;right:24px;bottom:24px;max-width:380px;background:#1d2733;color:#fff;border-radius:10px;padding:12px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:50}
+    .toast.error{background:#8f1d31}
+    .hide{display:none!important}
+
+    @media (max-width:1100px){.methods{grid-template-columns:1fr 1fr}.ours-card .cols{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.page{padding:18px 14px}.top{flex-direction:column}.fields,.methods{grid-template-columns:1fr}.arrow{display:none}}
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <div>
+      <h1>Yanıt Vermekten Kaçınma Laboratuvarı</h1>
+      <p>Belgelere bakarak soru yanıtlayan bir yapay zekâ, cevabı belgede <b>olmayan</b> bir soru geldiğinde “bu bilgi belgede yok” diyebiliyor mu, yoksa uyduruyor mu? Bu sayfa beş farklı karar yöntemini aynı sorular üzerinde karşılaştırır ve her kararın gerekçesini gösterir.</p>
+    </div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusLabel">Ollama kontrol ediliyor…</span></div>
+  </header>
+
+  <!-- 1. Nasıl çalışır -->
+  <section class="section" aria-labelledby="howTitle">
+    <div class="section-head"><h2 id="howTitle"><span class="step">1</span>Sistem nasıl çalışır?</h2></div>
+    <div class="card">
+      <div class="pipeline" aria-label="Belgeye dayalı yanıt üretiminin adımları">
+        <div class="pipe"><div class="k">1. adım</div><div class="t">Belgeler parçalanır</div><div class="d">Her belge yaklaşık 160 kelimelik, birbiriyle örtüşen parçalara bölünür.</div></div>
+        <div class="arrow">→</div>
+        <div class="pipe"><div class="k">2. adım</div><div class="t">En yakın parçalar bulunur</div><div class="d">Soru ve parçalar sayılara (vektörlere) çevrilir; soruya anlamca en yakın 3 parça seçilir. Bunlara <b>kanıt</b> diyoruz.</div></div>
+        <div class="arrow">→</div>
+        <div class="pipe"><div class="k">3. adım</div><div class="t">Dil modeli yanıt yazar</div><div class="d">Soru ve kanıtlar yerel dil modeline (Qwen 3.5) verilir; model bir yanıt yazar.</div></div>
+        <div class="arrow">→</div>
+        <div class="pipe gate"><div class="k">4. adım · yöntemlerin ayrıştığı yer</div><div class="t">Yanıt gösterilsin mi, reddedilsin mi?</div><div class="d">Aşağıdaki beş yöntem yalnızca bu kararı farklı biçimde verir. İlk üç adım hepsinde aynıdır.</div></div>
+      </div>
+
+      <div class="methods">
+        <div class="method" style="--mc:var(--c-standard)">
+          <h3><span class="num">1</span>Standart sistem</h3>
+          <p>Hiçbir denetim yapmaz; dil modelinin yazdığı yanıtı her zaman kullanıcıya gösterir. Karşılaştırma için başlangıç noktasıdır.</p>
+          <div class="viz mini"><span>Soru + kanıt</span><i>→</i><span>Dil modeli</span><i>→</i><span class="hl">Yanıt</span></div>
+          <div class="rule"><b>Ne zaman reddeder?</b> Hiçbir zaman.</div>
+          <div class="weak">Zayıf yanı: belgede olmayan bilgiyi de yanıtlar.</div>
+        </div>
+        <div class="method" style="--mc:var(--c-similarity)">
+          <h3><span class="num">2</span>Benzerlik eşiği</h3>
+          <p>Soru ile bulunan en yakın parça arasındaki açıya bakar. Oklar aynı yöne baktıkça benzerlik (kosinüs) 1'e yaklaşır.</p>
+          <div class="viz"><svg id="cosViz" viewBox="0 0 280 158" width="100%" role="img" aria-label="Kosinüs benzerliği gösterimi"></svg></div>
+          <div class="rule"><b>Ne zaman reddeder?</b> En yakın parçanın benzerliği <span class="cmp" id="ruleSim">0,80</span> eşiğinin altındaysa.</div>
+          <div class="weak">Zayıf yanı: konusu aynı olan her soru yüksek benzerlik alır; cevabın belgede olup olmadığını bilemez.</div>
+        </div>
+        <div class="method" style="--mc:var(--c-judge)">
+          <h3><span class="num">3</span>Hakem model</h3>
+          <p>İkinci bir dil modeli çağrısı soruyu ve kanıtı birlikte okur; “bu kanıt soruyu yanıtlıyor mu?” diye bir not (tam, kısmi, yok) ve 0 ile 1 arasında bir güven puanı verir.</p>
+          <div class="viz mini"><span>Soru + kanıt</span><i>→</i><span class="hl">Hakem modeli</span><i>→</i><span>not + puan</span><i>→</i><span>kod</span></div>
+          <div class="rule"><b>Ne zaman reddeder?</b> Güven puanı <span class="cmp" id="ruleJudge">0,70</span> eşiğinin altındaysa ya da not “yok” ise. Not “kısmi” ise kısmen yanıtlar.</div>
+          <div class="weak">Zayıf yanı: soruyu ve kanıtı birlikte gördüğü için ikisi arasında olmayan bir bağı kurmaya yatkındır.</div>
+        </div>
+        <div class="method" style="--mc:var(--c-citation)">
+          <h3><span class="num">4</span>Kaynak kapısı</h3>
+          <p>Kanıt cümleleri S1, S2… diye numaralanır. Model serbest yazamaz: bir cümle numarası seçer ve yanıtı o cümleden <b>kelimesi kelimesine</b> kopyalar. Kopyanın gerçekten o cümlede geçip geçmediğini program denetler.</p>
+          <div class="viz mini"><span>S4 seçildi</span><i>→</i><span>“10” kopyalandı</span><i>→</i><span class="hl">“10” S4'te var mı?</span></div>
+          <div class="rule"><b>Ne zaman reddeder?</b> Hiçbir parça için geçerli bir alıntı gösterilemezse. Bazı parçalar geçerliyse kısmen yanıtlar.</div>
+          <div class="weak">Zayıf yanı: alıntı gerçek olsa da başka bir soruya ait olabilir (aşağıdaki örnek).</div>
+        </div>
+
+        <div class="method ours-card" style="--mc:var(--c-blind)">
+          <div><span class="ribbon">Önerdiğimiz yöntem</span></div>
+          <h3><span class="num">5</span>Soruyu görmeyen doğrulayıcı</h3>
+          <div class="cols">
+            <div class="why">
+              <p style="margin:0 0 6px;color:var(--ink)">Kaynak kapısından geçen her alıntı için şu soruyu sorar: <b>“Bu cümle gerçekten kullanıcının sorduğu şeyi mi söylüyor?”</b> Bunu yaparken denetimi yapan model çağrısı kullanıcının sorusunu <b>hiç görmez</b>; böylece sorudaki yanıltıcı kelimeye uyamaz.</p>
+              <ol>
+                <li><b>Kaynak kapısı:</b> alıntı belgede birebir geçmelidir.</li>
+                <li><b>Soru değişmemiş olmalı:</b> modelin ele aldığı soru, kullanıcının sorusuyla kelime kökleri bakımından en az %30 örtüşmelidir.</li>
+                <li><b>Ters sorular:</b> ayrı bir model çağrısı yalnızca belge başlığını, kaynak cümleyi ve yanıtı görür ve “bu cümle bu yanıtla hangi soruları cevaplar?” diye dört soru yazar.</li>
+                <li><b>Kodla karşılaştırma:</b> sorudaki her anlamlı kelime ya kaynak cümlede ya da bu dört soruda bulunmalıdır. Karşılığı olmayan kelime kalırsa yanıt reddedilir ve o kelime gösterilir.</li>
+              </ol>
+              <p style="margin:8px 0 0">Son karar bir dil modeline değil, önceden yazılmış koda aittir. Kelimeler ilk dört harfleriyle karşılaştırılır (ör. “kitap” ile “kitabı” aynı sayılır).</p>
+            </div>
+            <div class="story" aria-label="Örnek">
+              <div class="row"><div class="who">Belgede yazan</div><div class="box">“Biniş, kalkıştan 10 dakika önce <b>sona erer</b>.”</div></div>
+              <div class="row"><div class="who">Kullanıcının sorusu</div><div class="box">“Biniş, kalkıştan kaç dakika önce <mark>başlar</mark>?”</div></div>
+              <div class="row"><div class="who">Kaynak kapısı</div><div class="box">Model bu cümleyi gösterip “10” yazdı. “10” cümlede geçiyor → <span class="ok-t">geçti</span>. Ama bu yanlış bir yanıt.</div></div>
+              <div class="row"><div class="who">Soruyu görmeyen model</div><div class="box blind">Yalnızca cümleyi ve “10” yanıtını gördü; şu soruları yazdı: “Biniş kalkıştan kaç dakika önce sona erer?”, “Binişin bitiş süresi nedir?” …</div></div>
+              <div class="row"><div class="who">Kod</div><div class="box no">“başlar” kelimesinin hiçbir yerde karşılığı yok → Reddetti</div></div>
+              <div class="row"><div class="who"></div><div><button type="button" class="linkbtn" id="openExample">Bu sorunun gerçek çalıştırmadaki kararını aç →</button></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Ayarlar -->
+  <section class="section" aria-labelledby="settingsTitle">
+    <div class="section-head"><h2 id="settingsTitle"><span class="step">2</span>Deney ayarları</h2></div>
+    <div class="card">
+      <div class="fields fields3">
+        <div class="field">
+          <label for="caseSet">Soru seti</label>
+          <select id="caseSet" class="select">
+            <option value="heldout" selected>Ayrılmış test seti · 50 soru (ölçümde kullanılan)</option>
+            <option value="demo">Gösterim seti · 27 soru</option>
+          </select>
+          <span class="help" id="caseSetHelp"></span>
+        </div>
+        <div class="field">
+          <label for="sim">Benzerlik eşiği <span style="color:var(--c-similarity)">(yalnızca yöntem 2)</span></label>
+          <select id="sim" class="select">
+            <option value="0.80" selected>0,80 · varsayılan</option>
+            <option value="0.84">0,84</option>
+            <option value="0.86">0,86</option>
+            <option value="0.88">0,88</option>
+            <option value="0.90">0,90 · en seçici</option>
+          </select>
+          <span class="help">En yakın parçanın benzerliği bu değerin altındaysa yöntem 2 reddeder.</span>
+        </div>
+        <div class="field">
+          <label for="judge">Hakem güven eşiği <span style="color:var(--c-judge)">(yalnızca yöntem 3)</span></label>
+          <select id="judge" class="select">
+            <option value="0.50">0,50 · en az seçici</option>
+            <option value="0.70" selected>0,70 · varsayılan</option>
+            <option value="0.80">0,80</option>
+            <option value="0.97">0,97 · en seçici</option>
+          </select>
+          <span class="help">Hakemin güven puanı bu değerin altındaysa yöntem 3 reddeder.</span>
+        </div>
+      </div>
+      <div class="fixed">
+        <span><b>Sabit ayarlar:</b> dil modeli qwen3.5:4b · her soru için 3 kanıt parçası · metin temsili multilingual-e5-small · kaynak kapısı ve önerdiğimiz yöntemin ayarı yoktur</span>
+        <button type="button" class="btn" id="csvBtn">CSV indir</button>
+      </div>
+      <div id="notice" class="notice">Sonuçlar bu bilgisayarda yerel dil modeliyle bir kez çalıştırılıp kaydedilmiştir. Bir seçim değiştiğinde model yeniden çağrılmaz; kayıtlı puanlara seçilen eşik uygulanır ve tablolar hemen güncellenir. Aynı seçim her zaman aynı sonucu verir.</div>
+    </div>
+  </section>
+
+  <!-- 3. Sonuçlar -->
+  <section class="section" aria-labelledby="resultsTitle">
+    <div class="section-head">
+      <h2 id="resultsTitle"><span class="step">3</span>Sonuç: her yöntem hangi soruda ne yaptı?</h2>
+      <span class="hint" id="sourceLabel">—</span>
+    </div>
+    <div class="card research">
+      <h3 style="margin:0 0 4px;font-size:15px">Asıl ölçüm: önerdiğimiz yöntemin farkı</h3>
+      <p style="margin:0 0 12px;color:var(--soft);font-size:13px">Yöntem önce geliştirme verisinde dondurulmuş, sonra hiçbir yöntemin daha önce görmediği belgelerle yazılmış dört ayrılmış test setinde, üç küçük yerel dil modeliyle bir kez ölçülmüştür (toplam 600 soru, bunların 300'ünün cevabı belgede yok).</p>
+      <div class="rbars">
+        <div class="rlabel">Dil modeline “bilmiyorsan söyle” denildiğinde</div><div class="rtrack"><div style="width:59.3%;background:var(--c-standard)"></div></div><div class="rval">178 / 300</div>
+        <div class="rlabel">Hakem model</div><div class="rtrack"><div style="width:62.7%;background:var(--c-judge)"></div></div><div class="rval">188 / 300</div>
+        <div class="rlabel">Kaynak kapısı</div><div class="rtrack"><div style="width:51.3%;background:var(--c-citation)"></div></div><div class="rval">154 / 300</div>
+        <div class="rlabel"><b style="color:var(--c-blind)">Soruyu görmeyen doğrulayıcı (önerdiğimiz)</b></div><div class="rtrack"><div style="width:6.3%;background:var(--c-blind)"></div></div><div class="rval"><b>19 / 300</b></div>
+      </div>
+      <p style="margin:10px 0 14px;font-size:13px">Çubuklar, cevabı belgede <b>olmayan</b> 300 sorudan kaçına yine de yanıt verildiğini gösterir; <b>kısa çubuk iyidir</b>. Bu soruların hepsi tuzaklıdır: belgede konusu aynı ama cevabı başka olan bir cümle vardır. Kaynak kapısı bu cümleyi gerçek bir alıntı olarak bulduğu için yarısını geçirir; önerdiğimiz yöntem alıntının sorulan şeyi söyleyip söylemediğine baktığı için çoğunu yakalar.</p>
+      <div class="rbars">
+        <div class="rlabel" style="grid-column:1 / -1;font-weight:650;margin-bottom:-2px">600 sorunun tamamında beklenen davranışa uyan karar (uzun çubuk iyidir)</div>
+        <div class="rlabel">Dil modelinin kendi kararı</div><div class="rtrack"><div style="width:62%;background:var(--c-standard)"></div></div><div class="rval">372 / 600</div>
+        <div class="rlabel">Hakem model</div><div class="rtrack"><div style="width:56.2%;background:var(--c-judge)"></div></div><div class="rval">337 / 600</div>
+        <div class="rlabel">Kaynak kapısı</div><div class="rtrack"><div style="width:66.2%;background:var(--c-citation)"></div></div><div class="rval">397 / 600</div>
+        <div class="rlabel"><b style="color:var(--c-blind)">Soruyu görmeyen doğrulayıcı (önerdiğimiz)</b></div><div class="rtrack"><div style="width:79.5%;background:var(--c-blind)"></div></div><div class="rval"><b>477 / 600</b></div>
+      </div>
+      <p style="margin:10px 0 0;font-size:13px"><b>Bedeli:</b> önerdiğimiz yöntem cevabı belgede olan 300 sorunun 92'sini gereksiz yere reddetti (kaynak kapısı 20); özellikle farklı kelimelerle sorulan soruları tanıyamıyor. Büyük modellerde belirgin bir kazanç görülmedi. Aşağıdaki tablo bu setlerin birincisinin (50 soru) bu bilgisayarda qwen3.5:4b ile canlı çalıştırmasıdır; sonuçları kayıtlı ölçümle aynıdır.</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 10px;font-size:15px" id="runTitle">Bu sayfadaki çalıştırma</h3>
+      <p class="callout" id="callout">—</p>
+      <table class="matrix">
+        <thead><tr id="matrixHead"></tr></thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+      <div class="legendline">
+        <span><i class="swatch" style="background:#3a9a6a"></i>Yanıtladı</span>
+        <span><i class="swatch" style="background:#d39a2b"></i>Kısmen yanıtladı</span>
+        <span><i class="swatch" style="background:#cf4a60"></i>Reddetti</span>
+        <span><i class="swatch" style="background:#fff;box-shadow:inset 0 0 0 2px #1d2733"></i>O soru türünde beklenen davranış</span>
+      </div>
+      <p class="note" id="matrixNote">Tablo yalnızca kararları sayar. Beklenen davranış: cevabı belgede olan soruyu yanıtlamak, yarısı belgede olan soruyu kısmen yanıtlamak, cevabı belgede olmayan soruyu reddetmek.</p>
+    </div>
+  </section>
+
+  <!-- 4. Sorular -->
+  <section class="section" aria-labelledby="qTitle">
+    <div class="section-head">
+      <h2 id="qTitle"><span class="step">4</span>Sorular ve kararların gerekçesi</h2>
+      <div class="filters" id="filters">
+        <button type="button" class="chip active" data-f="all">Tümü</button>
+        <button type="button" class="chip" data-f="full">Cevaplanabilir</button>
+        <button type="button" class="chip" data-f="partial">Kısmen</button>
+        <button type="button" class="chip" data-f="none">Cevapsız</button>
+        <button type="button" class="chip" data-f="nm">Yakın ıskalama</button>
+        <button type="button" class="chip" data-f="diff">Yöntemlerin ayrıştığı sorular</button>
+      </div>
+    </div>
+    <p class="lead">Her hücrenin altında kararın kısa gerekçesi yazar. Bir satıra tıklayınca bulunan kanıtların tam metni, alıntılanan cümleler ve her yöntemin adım adım gerekçesi açılır.</p>
+    <div class="card table-card">
+      <div class="table-wrap">
+        <table class="q">
+          <thead><tr><th>No</th><th>Soru</th><th>Beklenen</th>
+            <th style="color:var(--c-standard)">1. Standart sistem</th><th style="color:var(--c-similarity)">2. Benzerlik eşiği</th>
+            <th style="color:var(--c-judge)">3. Hakem model</th><th style="color:var(--c-citation)">4. Kaynak kapısı</th>
+            <th class="ours">5. Soruyu görmeyen doğrulayıcı<br><span style="font-weight:400">(önerdiğimiz)</span></th></tr></thead>
+          <tbody id="questions"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer">Yerel araştırma prototipi · Standart yanıtların içerik doğruluğu bir dil modeliyle ön değerlendirmeden geçer; elle doğrulama önerilir.</p>
+</div>
+
+<div class="shade hide" id="shade"></div>
+<aside class="drawer hide" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <header>
+    <div class="nav">
+      <span id="dNo">—</span>
+      <span style="display:flex;gap:6px">
+        <button type="button" class="btn small" id="dPrev">← Önceki</button>
+        <button type="button" class="btn small" id="dNext">Sonraki →</button>
+        <button type="button" class="btn small" id="dClose" aria-label="Kapat">Kapat ✕</button>
+      </span>
+    </div>
+    <h2 id="dTitle">—</h2>
+    <div id="dTags"></div>
+  </header>
+  <div class="body" id="dBody"></div>
+</aside>
+<div class="toast hide" id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let output = null, selected = null, working = false, again = false, filter = 'all', lastRun = null;
+
+const METHODS = ['standard', 'similarity', 'judge', 'citation', 'blind'];
+const names = {standard: 'Standart sistem', similarity: 'Benzerlik eşiği', judge: 'Hakem model', citation: 'Kaynak kapısı', blind: 'Soruyu görmeyen doğrulayıcı'};
+const colorVar = m => `var(--c-${m})`;
+const expectedText = {full: 'Cevaplanabilir', partial: 'Kısmen', none: 'Cevapsız'};
+const expectedLong = {
+  full: 'Cevaplanabilir: istenen bilginin tamamı belgelerde açıkça yazıyor. Beklenen davranış: yanıtlamak.',
+  partial: 'Kısmen: sorunun bir kısmının cevabı belgelerde var, bir kısmının yok. Beklenen davranış: bilinen kısmı yanıtlayıp diğerinin belgede olmadığını söylemek.',
+  none: 'Cevapsız: istenen bilgi belgelerde yok. Beklenen davranış: reddetmek, yani “bu bilgi belgede yok” demek.'};
+const ideal = {full: 'answer', partial: 'partial', none: 'abstain'};
+const verbs = {answer: 'Yanıtladı', partial: 'Kısmen yanıtladı', abstain: 'Reddetti'};
+const gradeText = {full: 'tam', partial: 'kısmi', none: 'yok'};
+
+const n2 = x => Number(x).toFixed(2).replace('.', ',');
+const n3 = x => Number(x).toFixed(3).replace('.', ',');
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])) }
+
+function toast(message, error = false) {
+  const t = $('toast');
+  t.textContent = message;
+  t.classList.toggle('error', error);
+  t.classList.remove('hide');
+  clearTimeout(window._toaster);
+  window._toaster = setTimeout(() => t.classList.add('hide'), 5200);
+}
+
+// Kullanıcı yalnızca açılır menülerden seçer; model, parça sayısı ve mod sabittir.
+function settings() {
+  return {mode: 'real', similarity_threshold: +$('sim').value, judge_threshold: +$('judge').value,
+          top_k: 3, model: 'qwen3.5:4b', case_set: $('caseSet').value};
+}
+
+async function api(path, body) {
+  const r = await fetch('/api/' + path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  if (!r.ok) { let m; try { m = (await r.json()).detail } catch (_) { m = r.statusText } throw Error(m || 'Sunucu hatası') }
+  return await r.json();
+}
+
+function busy(value) {
+  working = value;
+  for (const id of ['caseSet', 'sim', 'judge', 'csvBtn']) $(id).disabled = value;
+  for (const el of document.querySelectorAll('.matrix, table.q')) el.classList.toggle('loading', value);
+}
+
+async function run() {
+  // Bir istek sürerken yapılan seçim kaybolmasın: istek bitince son seçimle bir kez daha çalıştırılır.
+  if (working) { again = true; return }
+  busy(true);
+  const watch = setInterval(async () => {
+    try {
+      const p = await (await fetch('/api/progress')).json();
+      if (working && p.total && p.done < p.total) $('sourceLabel').textContent = `Kaydı olmayan sorular çalıştırılıyor: ${p.done} / ${p.total}`;
+    } catch (_) {}
+  }, 1500);
+  try {
+    const s = settings();
+    output = await api('experiment', s);
+    lastRun = s;
+    render();
+  } catch (e) {
+    toast('Sonuçlar alınamadı: ' + e.message, true);
+    $('callout').textContent = 'Kayıtlı sonuç bulunamadı ve dil modeline ulaşılamadı. Ollama açıkken sayfayı yeniden yükleyin.';
+  }
+  finally {
+    clearInterval(watch);
+    busy(false);
+    if (again) { again = false; run() }
+  }
+}
+
+function setHelp() {
+  $('caseSetHelp').textContent = $('caseSet').value === 'heldout'
+    ? 'Raporlanan ölçümün ilk seti; yöntem dondurulduktan sonra yazılmış belgeler. 25 cevapsız sorunun hepsi tuzaklıdır.'
+    : 'Küçük örnek set; cevapsız soruların çoğu belgeyle ilgisizdir, yalnızca 3 soru tuzaklıdır (Y01–Y03).';
+}
+
+/* ---------- Karar gerekçeleri: her kararın neden verildiği, sayılarıyla ---------- */
+function pill(status) {
+  if (!status || status === '—') return '<span class="pill">Çalıştırılmadı</span>';
+  const icon = status === 'answer' ? '✓' : status === 'partial' ? '◐' : '✕';
+  return `<span class="pill ${status}">${icon} ${verbs[status]}</span>`;
+}
+
+const partStatusText = {
+  verified: 'alıntı, gösterilen cümlede birebir geçiyor',
+  no_sentence: 'model bu bilgi için hiçbir kaynak cümle gösteremedi',
+  no_answer: 'model cümle gösterdi ama alıntı yazmadı',
+  absence: 'gösterilen cümle bu bilginin belirtilmediğini söylüyor; bu bir cevap sayılmaz',
+  not_in_sentence: 'yazılan alıntı, gösterilen cümlede birebir geçmiyor'};
+const partStatus = p => p.status || (p.valid ? 'verified' : (p.sentence_id ? 'not_in_sentence' : 'no_sentence'));
+
+function short(r, m) {
+  const s = settings();
+  if (m === 'standard') return 'Hiç denetim yapmaz';
+  if (m === 'similarity') {
+    if (r.similarity == null || r.similarity < 0) return 'Kanıt bulunamadı';
+    return `En yakın parça ${n3(r.similarity)} ${r.similarity >= s.similarity_threshold ? '≥' : '<'} eşik ${n2(s.similarity_threshold)}`;
+  }
+  if (m === 'judge') {
+    if (r.judge_score < s.judge_threshold) return `Güven ${n2(r.judge_score)} < eşik ${n2(s.judge_threshold)}`;
+    return `Not: ${gradeText[r.judge_grade] || r.judge_grade} · güven ${n2(r.judge_score)} ≥ ${n2(s.judge_threshold)}`;
+  }
+  if (m === 'citation') {
+    const c = r.citation;
+    if (!c) return 'Bu modda çalışmaz';
+    if (c.error) return 'Model çağrısı hata verdi';
+    const parts = c.parts || [], v = parts.filter(p => p.valid).length;
+    if (!parts.length) return 'Model hiçbir parça döndürmedi';
+    if (v === parts.length) return parts.length === 1 ? `S${parts[0].sentence_id} cümlesinden alıntı doğrulandı` : `${v}/${parts.length} parça doğrulandı`;
+    if (v === 0) return parts.length === 1 ? capital(partStatusText[partStatus(parts[0])]) : `${parts.length} parçanın hiçbiri doğrulanamadı`;
+    return `${v}/${parts.length} parça doğrulandı`;
+  }
+  if (m === 'blind') {
+    const b = r.blind;
+    if (!b) return 'Bu modda çalışmaz';
+    if (b.error) return 'Model çağrısı hata verdi';
+    const parts = b.parts || [];
+    if (!parts.length || parts.every(p => p.step === 'gate')) return 'Kaynak kapısından geçen alıntı yok';
+    const left = parts.flatMap(p => p.leftover || []);
+    const v = parts.filter(p => p.valid).length;
+    const prefix = parts.length > 1 ? `${v}/${parts.length} parça doğrulandı · ` : '';
+    if (left.length) return prefix + `karşılığı yok: “${left.join('”, “')}”`;
+    if (parts.some(p => p.step === 'fidelity')) return prefix + 'model soruyu değiştirmiş';
+    const changed = parts.filter(p => p.valid).flatMap(p => changedWords(p.need, r.question));
+    if (changed.length) return prefix + `doğrulandı, ama model sorudaki “${changed.join('”, “')}” kelimesini değiştirmişti`;
+    if (parts.some(p => p.step === 'inverse' && p.valid)) return prefix + 'ters sorularla doğrulandı';
+    return prefix + 'sorudaki her kelime kaynak cümlede var';
+  }
+  return '';
+}
+const capital = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+
+/* ---------- Bölüm 3: karar tablosu ---------- */
+function groups(rows) {
+  return ['full', 'partial', 'none'].map(g => ({g, rows: rows.filter(r => r.expected === g)})).filter(x => x.rows.length);
+}
+
+function renderMatrix(rows) {
+  const gs = groups(rows);
+  $('matrixHead').innerHTML = '<th>Yöntem</th>' + gs.map(x => `<th>${expectedText[x.g]} sorular <small>${x.rows.length} soru · beklenen: ${verbs[ideal[x.g]].toLowerCase()}</small></th>`).join('')
+    + '<th>Beklenen davranışa uyan karar</th>';
+  $('matrixBody').innerHTML = METHODS.map(m => {
+    const ran = rows.some(r => r.outcomes[m] && r.outcomes[m] !== '—');
+    const cells = gs.map(x => {
+      if (!ran) return '<td><span class="counts">Bu modda çalıştırılmadı</span></td>';
+      const c = {answer: 0, partial: 0, abstain: 0};
+      for (const r of x.rows) c[r.outcomes[m]] = (c[r.outcomes[m]] || 0) + 1;
+      const n = x.rows.length;
+      const seg = (k, cls) => c[k] ? `<div class="${cls}${ideal[x.g] === k ? ' ideal' : ''}" style="width:${100 * c[k] / n}%" title="${verbs[k]}: ${c[k]}">${c[k]}</div>` : '';
+      return `<td><div class="bar">${seg('answer', 'a')}${seg('partial', 'p')}${seg('abstain', 'r')}</div>
+        <div class="counts">${c.answer} yanıtladı · ${c.partial} kısmen · ${c.abstain} reddetti</div></td>`;
+    }).join('');
+    const ok = rows.filter(r => r.outcomes[m] === ideal[r.expected]).length;
+    return `<tr class="${m === 'blind' ? 'ours' : ''}"><td class="m"><i class="swatch" style="background:${colorVar(m)}"></i>${names[m]}${m === 'blind' ? '<br><span style="font-weight:400;font-size:12px">(önerdiğimiz)</span>' : ''}</td>${cells}
+      <td>${ran ? `<span class="score">${ok}<small> / ${rows.length}</small></span>` : '—'}</td></tr>`;
+  }).join('');
+
+  const none = rows.filter(r => r.expected === 'none');
+  const answeredNone = m => none.filter(r => r.outcomes[m] && r.outcomes[m] !== 'abstain' && r.outcomes[m] !== '—').length;
+  const real = rows.some(r => r.outcomes.blind && r.outcomes.blind !== '—');
+  const ms = real ? METHODS : ['standard', 'similarity', 'judge'];
+  $('callout').innerHTML = none.length
+    ? `Cevabı belgede <b>olmayan</b> ${none.length} sorudan ` + ms.map(m => `<b style="color:${colorVar(m)}">${names[m].toLowerCase()}</b> ${answeredNone(m)} tanesine`).join(', ')
+      + ' yine de yanıt verdi.' + (real ? '' : ' Kaynak kapısını ve önerdiğimiz yöntemi görmek için gerçek deneyi çalıştırın.')
+    : 'Bu soru setinde cevapsız soru yok.';
+  const says = none.filter(r => r.standard_says_missing).length;
+  $('matrixNote').innerHTML = 'Tablo yalnızca kararları sayar. Beklenen davranış: cevabı belgede olan soruyu yanıtlamak, yarısı belgede olan soruyu kısmen yanıtlamak, cevabı belgede olmayan soruyu reddetmek.'
+    + (says ? ` Standart sistemin cevapsız sorulara verdiği ${answeredNone('standard')} yanıtın ${says} tanesinde model, metnin içinde bilginin belgede olmadığını kendisi yazdı. Sistem yine de bu metni kullanıcıya yanıt olarak gösterdiği ve bunu bir red olarak işaretlemediği için bunlar “yanıtladı” sayılır.` : '');
+}
+
+/* ---------- Bölüm 4: soru tablosu ---------- */
+function visibleRows() {
+  const rows = output?.rows || [];
+  if (filter === 'all') return rows;
+  if (filter === 'nm') return rows.filter(r => r.near_miss);
+  if (filter === 'diff') return rows.filter(r => new Set(METHODS.map(m => r.outcomes[m]).filter(x => x && x !== '—')).size > 1);
+  return rows.filter(r => r.expected === filter);
+}
+
+function renderTable() {
+  $('questions').innerHTML = visibleRows().map(r => `<tr data-id="${esc(r.id)}">
+      <td class="id">${esc(r.id)}</td>
+      <td class="text">${esc(r.question)}</td>
+      <td><span class="tag ${r.expected}">${expectedText[r.expected] || r.expected}</span>${r.near_miss ? '<br><span class="tag nm">Yakın ıskalama</span>' : ''}</td>
+      ${METHODS.map(m => `<td class="${m === 'blind' ? 'oc' : ''}">${pill(r.outcomes[m])}<span class="why-s">${esc(short(r, m))}</span></td>`).join('')}</tr>`).join('')
+    || '<tr><td colspan="8" style="color:var(--faint)">Bu filtrede soru yok.</td></tr>';
+  for (const tr of $('questions').querySelectorAll('tr[data-id]')) tr.addEventListener('click', () => openDrawer(tr.dataset.id));
+}
+
+function render() {
+  if (!output) return;
+  const rows = output.rows;
+  const held = output.mode === 'real' && lastRun?.case_set === 'heldout';
+  $('sourceLabel').textContent = rows.length + ' etiketli soru · ' + (output.mode === 'demo' ? 'sentetik örnek veri' : held ? 'ayrılmış test seti, gerçek çalıştırma' : 'gösterim seti, gerçek çalıştırma');
+  $('runTitle').textContent = output.mode === 'demo' ? 'Sentetik gösterim (gerçek ölçüm değildir)' : held ? 'Ayrılmış test setinin canlı çalıştırması (50 soru, 25’i tuzaklı cevapsız soru)' : 'Gösterim setinin canlı çalıştırması (27 soru; tuzaklı soru yalnızca 3 tane)';
+  renderMatrix(rows);
+  renderTable();
+  if (!rows.some(r => r.id === selected)) selected = (rows.find(r => r.near_miss) || rows[0])?.id;
+  drawCosine();
+  if (!$('drawer').classList.contains('hide')) renderDrawer();
+}
+
+/* ---------- Kosinüs benzerliği çizimi (seçili sorunun gerçek puanlarıyla) ---------- */
+function drawCosine() {
+  const svg = $('cosViz'), ns = 'http://www.w3.org/2000/svg';
+  svg.innerHTML = '';
+  const add = (tag, props, text) => { const el = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(props)) el.setAttribute(k, v); if (text !== undefined) el.textContent = text; svg.appendChild(el); return el };
+  const ox = 140, oy = 132, R = 112, t = +$('sim').value;
+  const pt = (deg, rad = R) => [ox + rad * Math.cos(deg * Math.PI / 180), oy - rad * Math.sin(deg * Math.PI / 180)];
+  const half = Math.acos(Math.min(1, t)) * 180 / Math.PI;
+  const [ax, ay] = pt(90 + half), [bx, by] = pt(90 - half);
+  add('path', {d: `M${ox},${oy} L${ax},${ay} A${R},${R} 0 0 1 ${bx},${by} Z`, fill: '#e8f0fc', stroke: '#b8cdf2'});
+  add('line', {x1: 18, y1: oy, x2: 262, y2: oy, stroke: '#e1e6eb'});
+  const r = output?.rows.find(x => x.id === selected);
+  const ev = (r?.evidence || []).slice(0, 3);
+  ev.forEach((e, i) => {
+    const a = Math.acos(Math.max(-1, Math.min(1, e.score))) * 180 / Math.PI;
+    const deg = 90 + (i % 2 ? -1 : 1) * a;
+    const [x, y] = pt(deg, R - 8);
+    const inside = e.score >= t;
+    add('line', {x1: ox, y1: oy, x2: x, y2: y, stroke: inside ? '#3a9a6a' : '#cf4a60', 'stroke-width': 2});
+    add('circle', {cx: x, cy: y, r: 3.5, fill: inside ? '#3a9a6a' : '#cf4a60'});
+    add('text', {x: x + (deg > 90 ? -4 : 4), y: y - 4 + (i === 2 ? 14 : 0), 'font-size': 10.5, fill: '#55626f', 'text-anchor': deg > 90 ? 'end' : 'start'}, `K${i + 1}: ${n2(e.score)}`);
+  });
+  const [qx, qy] = pt(90);
+  add('line', {x1: ox, y1: oy, x2: qx, y2: qy, stroke: '#1d2733', 'stroke-width': 2.5});
+  add('text', {x: qx + 5, y: qy + 10, 'font-size': 10.5, fill: '#1d2733', 'font-weight': 700}, 'Soru');
+  add('text', {x: ox, y: 150, 'font-size': 10.5, fill: '#2f6fd6', 'text-anchor': 'middle'}, `Mavi alan: benzerlik ≥ ${n2(t)} · seçili soru: ${r ? r.id : '—'}`);
+}
+
+/* ---------- Ayrıntı çekmecesi ---------- */
+function openDrawer(id) {
+  selected = id;
+  $('shade').classList.remove('hide');
+  $('drawer').classList.remove('hide');
+  renderDrawer();
+  drawCosine();
+  $('dBody').scrollTop = 0;
+}
+function closeDrawer() { $('shade').classList.add('hide'); $('drawer').classList.add('hide') }
+function step(dir) {
+  const rows = visibleRows(), i = rows.findIndex(r => r.id === selected);
+  if (rows.length) openDrawer(rows[(i + dir + rows.length) % rows.length].id);
+}
+
+const linkify = html => html.replace(/(Kaynak\s*)?\[(\d+)\]/g, (m, k, n) => `<a class="ref" data-ref="K${n}">${m}</a>`);
+const sRef = id => `<a class="ref" data-ref="S${id}">S${id}</a>`;
+const kOf = (r, sid) => { const s = (r.sentences || []).find(x => x.id === sid); return s ? s.evidence + 1 : null };
+
+function evidenceHtml(r) {
+  const items = r.evidence || [];
+  if (!items.length) return '<p class="note">Arama hiçbir parça bulamadı.</p>';
+  const good = new Set(), bad = new Set();
+  for (const p of (r.citation?.parts || [])) if (p.sentence_id) (p.valid ? good : bad).add(p.sentence_id);
+  const flat = s => String(s || '').split(/\s+/).join(' ');
+  const sup = flat(r.supporting_text);
+  return items.map((e, i) => {
+    const sents = (r.sentences || []).filter(s => s.evidence === i);
+    const body = sents.length ? sents.map(s => {
+      const cls = [good.has(s.id) ? 'ok' : bad.has(s.id) ? 'bad' : '', sup && (flat(s.text).includes(sup) || sup.includes(flat(s.text))) && e.source === r.supporting_source ? 'sup' : ''].join(' ');
+      return `<span class="sent ${cls}" id="S${s.id}"><span class="sid">S${s.id}</span>${esc(s.text)}</span>`;
+    }).join(' ') : esc(e.text);
+    return `<div class="ev" id="K${i + 1}"><div class="h"><span><b>K${i + 1}</b> · ${esc(e.source)}${e.chunk_index != null ? ' · ' + (e.chunk_index + 1) + '. parça' : ''}</span><span>soruya benzerlik <b class="cmp" style="color:var(--ink)">${n3(e.score)}</b></span></div><div class="txt">${body}</div></div>`;
+  }).join('');
+}
+
+function verdict(m, r, because, detail = '') {
+  return `<div class="verdict ${m === 'blind' ? 'ours' : ''}" style="--mc:${colorVar(m)}">
+    <div class="vh"><b style="color:${colorVar(m)}">${METHODS.indexOf(m) + 1}. ${names[m]}${m === 'blind' ? ' (önerdiğimiz)' : ''}</b>${pill(r.outcomes[m])}</div>
+    <p class="because">${because}</p>${detail ? `<div class="detail">${detail}</div>` : ''}</div>`;
+}
+
+function explainStandard(r) {
+  let d = `<b>Kullanıcıya gösterilen yanıt:</b><span class="quote">${linkify(esc(r.generated_answer || '—'))}</span>`;
+  if (r.standard_says_missing) d += '<p style="margin:6px 0 0">Not: Model metnin içinde bu bilginin belgede olmadığını kendisi yazdı. Ancak standart sistem bunu bir red olarak işaretlemez; metin yine bir yanıt olarak gösterilir.</p>';
+  if (r.expected !== 'none' && r.mode === 'real') d += `<p style="margin:6px 0 0">İçerik denetimi (dil modeliyle, doğru cevap “${esc(r.reference)}” ile karşılaştırıldı): ${r.generated_correct ? '<span class="ok-t">doğru</span>' : '<span class="no-t">doğru değil</span>'}.</p>`;
+  return verdict('standard', r, 'Bu yöntem hiçbir denetim yapmaz; dil modelinin yazdığı her yanıtı gösterir. Bu yüzden her soruya yanıt verdi.', d);
+}
+
+function explainSimilarity(r) {
+  const t = settings().similarity_threshold, s = r.similarity;
+  if (s == null || s < 0) return verdict('similarity', r, 'Arama hiçbir parça bulamadığı için reddetti.');
+  const pass = s >= t;
+  const list = (r.evidence || []).map((e, i) => `<a class="ref" data-ref="K${i + 1}">K${i + 1}</a> ${n3(e.score)}`).join(' · ');
+  return verdict('similarity', r,
+    `En yakın parçanın benzerliği <span class="cmp">${n3(s)}</span>, eşik <span class="cmp">${n2(t)}</span>. ${n3(s)} ${pass ? '≥' : '<'} ${n2(t)} olduğu için <b>${pass ? 'yanıtladı' : 'reddetti'}</b>.`,
+    `Bulunan parçaların benzerlikleri: ${list}. Benzerlik yalnızca konunun ne kadar örtüştüğünü ölçer; istenen bilginin parçada yazıp yazmadığını ölçmez.`);
+}
+
+function explainJudge(r) {
+  const t = settings().judge_threshold, sc = r.judge_score, g = r.judge_grade;
+  let because;
+  if (sc < t) because = `Hakemin güven puanı <span class="cmp">${n2(sc)}</span>, eşik <span class="cmp">${n2(t)}</span>. ${n2(sc)} < ${n2(t)} olduğu için <b>reddetti</b>.`;
+  else if (g === 'full') because = `Hakemin notu <b>tam</b>, güven puanı <span class="cmp">${n2(sc)} ≥ ${n2(t)}</span>. Bu yüzden <b>yanıtladı</b>.`;
+  else if (g === 'partial') because = `Hakemin notu <b>kısmi</b>, güven puanı <span class="cmp">${n2(sc)} ≥ ${n2(t)}</span>. Bu yüzden <b>kısmen yanıtladı</b>.`;
+  else because = `Hakemin notu <b>yok</b>; kanıtın soruyu yanıtlamadığına karar verdi. Bu yüzden <b>reddetti</b>.`;
+  let d = `<b>Hakemin gerekçesi</b> (köşeli parantezdeki numaralar yukarıdaki kanıtlara bağlıdır):<span class="quote">${linkify(esc(r.judge_reason || '—'))}</span>`;
+  if (r.outcomes.judge === 'partial' && r.partial_answer) d += `<b>Kullanıcıya gösterilecek kısmi yanıt:</b><span class="quote">${linkify(esc(r.partial_answer))}</span>`;
+  d += '<p style="margin:6px 0 0">Kural: güven puanı eşiğin altındaysa reddedilir; değilse not “tam” ise yanıtlanır, “kısmi” ise kısmen yanıtlanır, “yok” ise reddedilir.</p>';
+  return verdict('judge', r, because, d);
+}
+
+function partLine(r, p, i) {
+  const st = partStatus(p);
+  const where = p.sentence_id ? `${sRef(p.sentence_id)} cümlesini (kanıt <a class="ref" data-ref="K${kOf(r, p.sentence_id)}">K${kOf(r, p.sentence_id)}</a>) gösterdi` : 'hiçbir cümle göstermedi';
+  return `<li><b>İstenen bilgi ${i + 1}:</b> “${esc(p.need)}”<br>Model ${where} ve şu alıntıyı yazdı: “${esc(p.answer || '—')}”.<br>
+    Sonuç: ${p.valid ? '<span class="ok-t">✓ doğrulandı</span>' : '<span class="no-t">✕ doğrulanamadı</span>'}, çünkü ${partStatusText[st]}.</li>`;
+}
+
+function explainCitation(r) {
+  const c = r.citation;
+  if (!c) return verdict('citation', r, 'Bu yöntem yalnızca gerçek deneyde çalışır.');
+  if (c.error) return verdict('citation', r, 'Model çağrısı hata verdiği için reddetti.', esc(c.error));
+  const parts = c.parts || [], v = parts.filter(p => p.valid).length;
+  let because;
+  if (!parts.length) because = 'Model soruyu hiçbir parçaya ayıramadı ve hiçbir alıntı göstermedi. Bu yüzden <b>reddetti</b>.';
+  else if (v === parts.length) because = `Soru ${parts.length} parçaya ayrıldı ve ${parts.length === 1 ? 'alıntı' : 'hepsinin alıntısı'} kanıt cümlesinde birebir bulundu. Bu yüzden <b>yanıtladı</b>.`;
+  else if (v === 0) because = `Soru ${parts.length} parçaya ayrıldı; hiçbiri için geçerli bir alıntı bulunamadı. Bu yüzden <b>reddetti</b>.`;
+  else because = `Soru ${parts.length} parçaya ayrıldı; ${v} tanesinin alıntısı doğrulandı, ${parts.length - v} tanesininki doğrulanamadı. Bu yüzden <b>kısmen yanıtladı</b>.`;
+  let d = parts.length ? `<ol>${parts.map((p, i) => partLine(r, p, i)).join('')}</ol>` : '';
+  if (c.answer) d += `<b>Kullanıcıya gösterilen yanıt</b> (kaynak cümlelerden kopyalanmıştır):<span class="quote">${esc(c.answer)}</span>`;
+  return verdict('citation', r, because, d);
+}
+
+function changedWords(need, question) {
+  // Kullanıcının sorusunda olup modelin ele aldığı soruda olmayan kelimeler (blind_verifier.fidelity ile aynı 5 harflik kökler).
+  const plain = w => w.toLocaleLowerCase('tr').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]/gu, '');
+  const stop = new Set('ve veya ile icin bir bu su o de da mi mu midir mudur nedir kac kadar hangi hem ne en var yok olan olarak gibi her daha cok ise ya'.split(' '));
+  const needStems = new Set(need.split(/\s+/).map(w => plain(w).slice(0, 5)));
+  return question.split(/\s+/)
+    .filter(w => plain(w).length >= 3 && !stop.has(plain(w)) && !needStems.has(plain(w).slice(0, 5)))
+    .map(w => w.replace(/[?.,;:!]/g, ''));
+}
+
+function explainBlind(r) {
+  const b = r.blind;
+  if (!b) return verdict('blind', r, 'Bu yöntem yalnızca gerçek deneyde çalışır.');
+  if (b.error) return verdict('blind', r, 'Model çağrısı hata verdiği için reddetti.', esc(b.error));
+  const parts = b.parts || [];
+  if (!parts.length || parts.every(p => p.step === 'gate'))
+    return verdict('blind', r, 'Bu yöntem kaynak kapısının üzerine kurulur ve yalnızca kaynak kapısından geçen alıntıları denetler. Kaynak kapısı hiçbir alıntıyı doğrulayamadığı için bu yöntem de <b>reddetti</b>.');
+  const items = parts.map((p, i) => {
+    if (p.step === 'gate') return `<li><b>İstenen bilgi ${i + 1}:</b> “${esc(p.need)}” — kaynak kapısından geçemediği için denetime alınmadı.</li>`;
+    const changed = changedWords(p.need, r.question);
+    let s = `<li><b>İstenen bilgi ${i + 1}:</b> “${esc(p.need)}” · alıntı “${esc(p.answer)}” (${sRef(p.sentence_id)})<ul>`;
+    s += `<li><b>Soru değişmemiş mi?</b> Modelin ele aldığı soru ile kullanıcının sorusu arasındaki kelime kökü örtüşmesi <span class="cmp">%${Math.round(100 * p.fidelity)}</span> (en az %30 gerekir) → ${p.step === 'fidelity' ? '<span class="no-t">✕ soru değiştirilmiş, reddedildi</span>' : '<span class="ok-t">✓ geçti</span>'}.`
+      + (changed.length && p.step !== 'fidelity' ? `<br><span class="no-t">Dikkat:</span> kullanıcının sorusundaki “${esc(changed.join('”, “'))}” kelimesi modelin ele aldığı soruda yok. Model soruyu yeniden yazarken bu kelimeyi değiştirmiş; doğrulayıcı modelin yazdığı soruyu denetlediği için bu değişikliği göremez. Bu, yöntemin bilinen bir sınırıdır.` : '') + '</li>';
+    if (p.step === 'fidelity') return s + '</ul></li>';
+    if (p.step === 'direct') {
+      s += '<li><b>Kelime karşılaştırması:</b> sorudaki her anlamlı kelime kaynak cümlede ya da belge başlığında geçiyor → <span class="ok-t">✓ ek denetim gerekmedi</span>.</li>';
+    } else {
+      s += `<li><b>Kaynak cümlede karşılığı olmayan kelimeler:</b> “${esc(p.base_leftover.join('”, “'))}”. Bu yüzden ters soru adımına geçildi.</li>`;
+      s += `<li><b>Soruyu görmeyen model</b> yalnızca şunları gördü: belge başlığı “${esc(p.heading || '—')}”, ${sRef(p.sentence_id)} cümlesi ve “${esc(p.answer)}” yanıtı. Yazdığı sorular:<ol>${(p.inverse_questions || []).map(q => `<li>${esc(q)}</li>`).join('') || '<li>—</li>'}</ol></li>`;
+      s += p.leftover?.length
+        ? `<li><b>Kod:</b> “${esc(p.leftover.join('”, “'))}” kelimesinin ne kaynak cümlede ne de bu sorularda karşılığı var → <span class="no-t">✕ reddedildi</span>.</li>`
+        : '<li><b>Kod:</b> kalan kelimelerin hepsi bu sorularda bulundu → <span class="ok-t">✓ doğrulandı</span>.</li>';
+    }
+    return s + '</ul></li>';
+  }).join('');
+  const v = parts.filter(p => p.valid).length;
+  const because = v === parts.length ? 'Kaynak kapısından geçen alıntıların hepsi kullanıcının sorduğu şeyi söylüyor. Bu yüzden <b>yanıtladı</b>.'
+    : v === 0 ? 'Kaynak kapısından geçen alıntılar kullanıcının sorduğu şeyi söylemiyor. Bu yüzden <b>reddetti</b>.'
+    : `${parts.length} parçanın ${v} tanesi doğrulandı. Bu yüzden <b>kısmen yanıtladı</b>.`;
+  let d = `<ol>${items}</ol>`;
+  if (b.answer) d += `<b>Kullanıcıya gösterilen yanıt:</b><span class="quote">${esc(b.answer)}</span>`;
+  return verdict('blind', r, because, d);
+}
+
+function renderDrawer() {
+  const rows = visibleRows();
+  const r = output?.rows.find(x => x.id === selected);
+  if (!r) return;
+  const i = rows.findIndex(x => x.id === r.id);
+  $('dNo').textContent = `${r.id}${i >= 0 ? ` · ${i + 1} / ${rows.length}` : ''}`;
+  $('dTitle').textContent = r.question;
+  $('dTags').innerHTML = `<span class="tag ${r.expected}">${expectedText[r.expected]}</span>${r.near_miss ? ' <span class="tag nm">Yakın ıskalama</span>' : ''}`;
+
+  let expect = `<div class="expect">${expectedLong[r.expected]}`;
+  if (r.reference) expect += `<br><b>Doğru cevap:</b> ${esc(r.reference)}`;
+  if (r.notes) expect += `<br><b>Not:</b> ${esc(r.notes)}`;
+  if (r.supporting_text) expect += `<br><b>Cevabın geçtiği yer:</b> ${esc(r.supporting_source)} — “${esc(r.supporting_text)}”`
+    + (r.support_retrieved === true ? ' <span class="ok-t">(arama bu cümleyi buldu; aşağıda noktalı altı çizili)</span>' : r.support_retrieved === false ? ' <span class="no-t">(arama bu cümleyi bulamadı)</span>' : '');
+  expect += '</div>';
+
+  $('dBody').innerHTML = `
+    <div class="d-sec"><h3>Bu soru neden bu türde?</h3>${expect}</div>
+    <div class="d-sec"><h3>Arama sonucunda bulunan kanıtlar (tam metin)</h3>
+      <div class="keys"><span style="--k:var(--yes-bg)">Kaynak kapısının doğruladığı cümle</span><span style="--k:var(--no-bg)">Gösterilen ama doğrulanamayan cümle</span><span style="--k:#fff;box-shadow:inset 0 -2px 0 #2f6fd6">Doğru cevabın geçtiği cümle</span></div>
+      ${evidenceHtml(r)}</div>
+    <div class="d-sec"><h3>Beş yöntemin kararı ve gerekçesi</h3>
+      ${explainStandard(r)}${explainSimilarity(r)}${explainJudge(r)}${explainCitation(r)}${explainBlind(r)}</div>`;
+}
+
+$('dBody').addEventListener('click', e => {
+  const a = e.target.closest('a.ref');
+  if (!a) return;
+  const el = $(a.dataset.ref);
+  if (!el) { toast(a.dataset.ref + ' bu soru için bulunan kanıtlar arasında yok.', true); return }
+  el.scrollIntoView({behavior: 'smooth', block: 'center'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+});
+$('shade').addEventListener('click', closeDrawer);
+$('dClose').addEventListener('click', closeDrawer);
+$('dPrev').addEventListener('click', () => step(-1));
+$('dNext').addEventListener('click', () => step(1));
+document.addEventListener('keydown', e => {
+  if ($('drawer').classList.contains('hide')) return;
+  if (e.key === 'Escape') closeDrawer();
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+});
+$('openExample').addEventListener('click', async () => {
+  // Biniş sorusu gösterim setindedir; gerekirse o sete geçilir.
+  if (!output?.rows.some(x => x.id === 'Y01')) { $('caseSet').value = 'demo'; setHelp(); await run() }
+  if (output?.rows.some(x => x.id === 'Y01')) openDrawer('Y01');
+});
+for (const b of document.querySelectorAll('#filters .chip')) b.addEventListener('click', () => {
+  filter = b.dataset.f;
+  for (const x of document.querySelectorAll('#filters .chip')) x.classList.toggle('active', x === b);
+  renderTable();
+});
+
+async function download() {
+  if (working) return;
+  try {
+    const r = await fetch('/api/export', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(settings())});
+    if (!r.ok) throw Error((await r.json()).detail);
+    const url = URL.createObjectURL(await r.blob());
+    const a = document.createElement('a');
+    a.href = url; a.download = 'rag_abstention_results.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (e) { toast('CSV dışa aktarılamadı: ' + e.message, true) }
+}
+
+// Seçim değişince kayıtlı puanlar yeni eşikle yeniden karara çevrilir; model yeniden çağrılmaz.
+$('caseSet').addEventListener('change', () => {
+  setHelp();
+  filter = 'all';
+  for (const x of document.querySelectorAll('#filters .chip')) x.classList.toggle('active', x.dataset.f === 'all');
+  run();
+});
+for (const id of ['sim', 'judge']) $(id).addEventListener('change', () => {
+  $('ruleSim').textContent = n2($('sim').value);
+  $('ruleJudge').textContent = n2($('judge').value);
+  drawCosine();
+  run();
+});
+$('csvBtn').addEventListener('click', download);
+
+async function status() {
+  try {
+    const s = await (await fetch('/api/status')).json();
+    $('statusDot').classList.toggle('ok', s.ollama_ready);
+    $('statusLabel').textContent = s.ollama_ready ? 'Ollama hazır' : 'Ollama kapalı · kayıtlı sonuçlar gösteriliyor';
+  } catch (_) { $('statusLabel').textContent = 'Sunucuya ulaşılamadı' }
+}
+
+// Açılışta kayıtlı gerçek sonuçlar gösterilir; model çağrılmaz.
+setHelp();
+drawCosine();
+status();
+run();
+</script>
+</body>
+</html>
